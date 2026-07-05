@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Design tokens — Emalee Casserly Beauty Studio
+   Precision editorial. Soft beige & warm taupe with espresso-brown type,
+   hairline rules and fine underline details, a fashion-editorial serif.
+   The full name is the brand — treated like a fashion-house wordmark.
+------------------------------------------------------------------ */
+@theme {
+  --color-beige: #efe8dd; /* base */
+  --color-beige-deep: #e5dccc; /* alternating band */
+  --color-cream: #faf6ef; /* cards */
+
+  --color-taupe: #b6a58e;
+  --color-taupe-soft: #d8cbb7;
+
+  --color-espresso: #3a2e25; /* type */
+  --color-espresso-deep: #281f19;
+  --color-ink-soft: #82735f;
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-beige);
+  color: var(--color-espresso);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(182, 165, 142, 0.32);
+  color: var(--color-espresso-deep);
+}
+
+@layer base {
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Hairline rules — a signature editorial detail */
+.hairline {
+  border-color: rgba(58, 46, 37, 0.16);
+}
+
+/* Fine underline that sits a little below the text */
+.fine-underline {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-espresso);
+}
+
+/* Tracked editorial micro-label */
+.label {
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal — refined
+------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
